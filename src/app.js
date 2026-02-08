@@ -1,4 +1,8 @@
 //write your code here
+// Constantes de configuración
+const AUTO_INTERVAL_MS = 2000;
+const ANIMATION_DURATION_MS = 150;
+
 // 1. Selección de elementos
 const card = document.getElementById('card');
 const btnGenerate = document.getElementById('btnGenerate');
@@ -15,7 +19,7 @@ const suits = [
 
 const values = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
 
-// 3. Personajes 
+// 3. Personajes de One Piece - Mapeo creativo de cartas a personajes
 const characterImages = {
     'A': 'https://images5.alphacoders.com/139/thumb-1920-1391452.jpg', // Luffy
     'K': 'https://images.alphacoders.com/130/thumb-1920-1303965.jpeg', // Zoro
@@ -58,14 +62,21 @@ function renderCard(suit, value, image) {
     // Aplicar clase de color (red o black)
     card.className = 'card ' + suit.color;
     
-    // Cambiar imagen de fondo
-    card.style.backgroundImage = `url('${image}')`;
+    // Cambiar imagen de fondo con manejo de errores
+    const img = new Image();
+    img.onload = () => {
+        card.style.backgroundImage = `url('${image}')`;
+    };
+    img.onerror = () => {
+        card.style.backgroundImage = `url('https://via.placeholder.com/260x380?text=${value}')`;
+    };
+    img.src = image;
     
     // Animación de impacto
     card.style.transform = 'scale(0.8) translateY(20px)';
     setTimeout(() => {
         card.style.transform = 'scale(1) translateY(0)';
-    }, 150);
+    }, ANIMATION_DURATION_MS);
 }
 
 // 5. Eventos
@@ -73,7 +84,7 @@ btnGenerate.onclick = generateRandomCard;
 
 btnAuto.onclick = () => {
     if (autoInterval) return;
-    autoInterval = setInterval(generateRandomCard, 2000);
+    autoInterval = setInterval(generateRandomCard, AUTO_INTERVAL_MS);
     btnAuto.style.background = "#fff";
     btnAuto.textContent = "⏱️ AUTO...";
 };
