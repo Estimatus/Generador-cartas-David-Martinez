@@ -39,6 +39,11 @@ const characterImages = {
 let autoInterval = null;
 
 // 4. Funciones base 
+/**
+ * Genera un número aleatorio entre 0 y max (exclusivo)
+ * @param {number} max - Límite superior (exclusivo)
+ * @returns {number} Número aleatorio generado
+ */
 function getRandomNumber(max) {
     return Math.floor(Math.random() * max);
 }
